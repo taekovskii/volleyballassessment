@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบประเมินวอลเลย์บอลรวม</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body {
+            font-family: 'Sarabun', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .student-section {
+            border: 2px solid #e3f2fd;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .student-header {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 20px;
+            margin: -25px -25px 20px -25px;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .student-number {
+            background: rgba(255,255,255,0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .student-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-group label {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .info-group input {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .info-group input:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .assessment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .assessment-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .assessment-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 12px 0;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+
+        .skill-item label {
+            font-weight: 500;
+            color: #555;
+        }
+
+        .skill-item input {
+            width: 60px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .physical-tests {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .behavior-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 8px;
+        }
+
+        .behavior-item {
+            text-align: center;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+
+        .behavior-item label {
+            display: block;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .rating-select {
+            width: 100%;
+            padding: 4px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        .satisfaction-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .satisfaction-item {
+            text-align: center;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .satisfaction-item label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .add-student-btn {
+            display: inline-block;
+            padding: 15px 25px;
+            background: linear-gradient(45deg, #4ECDC4, #44A08D);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            margin: 10px;
+        }
+
+        .add-student-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .save-btn {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .loading {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .summary-section {
+            margin-top: 40px;
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .summary-card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .summary-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 2em;
+            color: #FFD700;
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #FF6B6B;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.2em;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .print-btn:hover {
+            transform: scale(1.1);
+        }
+
+        @media print {
+            body { background: white; }
+            .print-btn { display: none; }
+            .add-student-btn { display: none; }
+            .save-btn { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .assessment-grid {
+                grid-template-columns: 1fr;
+            }
+            .student-info {
+                grid-template-columns: 1fr;
+            }
+            .physical-tests {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏐 แบบประเมินวอลเลย์บอลรวม</h1>
+            <p>ประเมินทักษะ สมรรถภาพ พฤติกรรม และความพึงพอใจ</p>
+        </div>
+
+        <div class="content">
+            <div id="studentsContainer">
+                <div class="student-section">
+                    <div class="student-header">
+                        <div class="student-number">1</div>
+                        <h2>ข้อมูลนักเรียน</h2>
+                    </div>
+
+                    <div class="student-info">
+                        <div class="info-group">
+                            <label>ชื่อ-นามสกุล</label>
+                            <input type="text" placeholder="กรอกชื่อ-นามสกุล" class="student-name">
+                        </div>
+                        <div class="info-group">
+                            <label>เลขที่</label>
+                            <input type="text" placeholder="เลขที่" class="student-id">
+                        </div>
+                        <div class="info-group">
+                            <label>ชั้น</label>
+                            <input type="text" placeholder="ชั้น" class="student-class">
+                        </div>
+                        <div class="info-group">
+                            <label>วันที่ประเมิน</label>
+                            <input type="date" class="assessment-date">
+                        </div>
+                    </div>
+
+                    <div class="assessment-grid">
+                        <div class="assessment-card">
+                            <div class="card-title">🏐 ทักษะวอลเลย์บอล (100 คะแนน)</div>
+                            <div class="skill-item">
+                                <label>การรับลูกบอล</label>
+                                <input type="number" min="0" max="25" placeholder="0-25" class="skill-receive" oninput="calculateSkillTotal(this)">
+                            </div>
+                            <div class="skill-item">
+                                <label>การส่งลูกบอล</label>
+                                <input type="number" min="0" max="25" placeholder="0-25" class="skill-set" oninput="calculateSkillTotal(this)">
+                            </div>
+                            <div class="skill-item">
+                                <label>การตบลูกบอล</label>
+                                <input type="number" min="0" max="25" placeholder="0-25" class="skill-spike" oninput="calculateSkillTotal(this)">
+                            </div>
+                            <div class="skill-item">
+                                <label>การเสิร์ฟ</label>
+                                <input type="number" min="0" max="25" placeholder="0-25" class="skill-serve" oninput="calculateSkillTotal(this)">
+                            </div>
+                            <div class="skill-item" style="background: #e8f5e8; font-weight: bold;">
+                                <label>รวม</label>
+                                <input type="number" readonly style="background: #d4edda;" class="skill-total">
+                            </div>
+                        </div>
+
+                        <div class="assessment-card">
+                            <div class="card-title">💪 สมรรถภาพทางกาย</div>
+                            <div class="physical-tests">
+                                <div class="skill-item">
+                                    <label>ความแข็งแรง</label>
+                                    <select class="rating-select physical-strength" onchange="updateSummary()">
+                                        <option value="">เลือก</option>
+                                        <option value="5">ดีเยี่ยม (5)</option>
+                                        <option value="4">ดี (4)</option>
+                                        <option value="3">ปานกลาง (3)</option>
+                                        <option value="2">พอใช้ (2)</option>
+                                        <option value="1">ต้องปรับปรุง (1)</option>
+                                    </select>
+                                </div>
+                                <div class="skill-item">
+                                    <label>ความอดทน</label>
+                                    <select class="rating-select physical-endurance" onchange="updateSummary()">
+                                        <option value="">เลือก</option>
+                                        <option value="5">ดีเยี่ยม (5)</option>
+                                        <option value="4">ดี (4)</option>
+                                        <option value="3">ปานกลาง (3)</option>
+                                        <option value="2">พอใช้ (2)</option>
+                                        <option value="1">ต้องปรับปรุง (1)</option>
+                                    </select>
+                                </div>
+                                <div class="skill-item">
+                                    <label>ความยืดหยุ่น</label>
+                                    <select class="rating-select physical-flexibility" onchange="updateSummary()">
+                                        <option value="">เลือก</option>
+                                        <option value="5">ดีเยี่ยม (5)</option>
+                                        <option value="4">ดี (4)</option>
+                                        <option value="3">ปานกลาง (3)</option>
+                                        <option value="2">พอใช้ (2)</option>
+                                        <option value="1">ต้องปรับปรุง (1)</option>
+                                    </select>
+                                </div>
+                                <div class="skill-item">
+                                    <label>ความเร็ว</label>
+                                    <select class="rating-select physical-speed" onchange="updateSummary()">
+                                        <option value="">เลือก</option>
+                                        <option value="5">ดีเยี่ยม (5)</option>
+                                        <option value="4">ดี (4)</option>
+                                        <option value="3">ปานกลาง (3)</option>
+                                        <option value="2">พอใช้ (2)</option>
+                                        <option value="1">ต้องปรับปรุง (1)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="assessment-card">
+                            <div class="card-title">👨‍👧‍👦 พฤติกรรม</div>
+                            <div class="behavior-grid">
+                                <div class="behavior-item">
+                                    <label>วินัย</label>
+                                    <select class="rating-select behavior-discipline" onchange="updateSummary()">
+                                        <option value="">เลือก</option>
+                                        <option value="5">5</option>
+                                        <option value="4">4</option>
+                                        <option value="3">3</option>
+                                        <option value="2">2</option>
+                                        <option value="1">1</option>
+                                    </select>
+                                </div>
+                                <div class="behavior-item">
+                                    <label>ความรับผิดชอบ</label>
+                                    <select class="rating-select behavior-responsibility" onchange="updateSummary()">
+                                        <option value="">เลือก</option>
+                                        <option value="5">5</option>
+                                        <option value="4">4</option>
+                                        <option value="3">3</option>
+                                        <option value="2">2</option>
+                                        <option value="1">1</option>
+                                    </select>
+                                </div>
+                                <div class="behavior-item">
+                                    <label>การทำงานเป็นทีม</label>
+                                    <select class="rating-select behavior-teamwork" onchange="updateSummary()">
+                                        <option value="">เลือก</option>
+                                        <option value="5">5</option>
+                                        <option value="4">4</option>
+                                        <option value="3">3</option>
+                                        <option value="2">2</option>
+                                        <option value="1">1</option>
+                                    </select>
+                                </div>
+                                <div class="behavior-item">
+                                    <label>ความมุ่งมั่น</label>
+                                    <select class="rating-select behavior-determination" onchange="updateSummary()">
+                                        <option value="">เลือก</option>
+                                        <option value="5">5</option>
+                                        <option value="4">4</option>
+                                        <option value="3">3</option>
+                                        <option value="2">2</option>
+                                        <option value="1">1</option>
+                                    </select>
+                                </div>
+                                <div class="behavior-item">
+                                    <label>ความเป็นผู้นำ</label>
+                                    <select class="rating-select behavior-leadership" onchange="updateSummary()">
+                                        <option value="">เลือก</option>
+                                        <option value="5">5</option>
+                                        <option value="4">4</option>
+                                        <option value="3">3</option>
+                                        <option value="2">2</option>
+                                        <option value="1">1</option>
+                                    </select>
+                                </div>
+                                <div class="behavior-item">
+                                    <label>กีฬาจิตใจ</label>
+                                    <select class="rating-select behavior-sportsmanship" onchange="updateSummary()">
+                                        <option value="">เลือก</option>
+                                        <option value="5">5</option>
+                                        <option value="4">4</option>
+                                        <option value="3">3</option>
+                                        <option value="2">2</option>
+                                        <option value="1">1</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="assessment-card">
+                            <div class="card-title">😊 ความพึงพอใจ</div>
+                            <div class="satisfaction-grid">
+                                <div class="satisfaction-item">
+                                    <label>นักเรียน</label>
+                                    <select class="rating-select satisfaction-student" onchange="updateSummary()">
+                                        <option value="">เลือก</option>
+                                        <option value="5">5</option>
+                                        <option value="4">4</option>
+                                        <option value="3">3</option>
+                                        <option value="2">2</option>
+                                        <option value="1">1</option>
+                                    </select>
+                                </div>
+                                <div class="satisfaction-item">
+                                    <label>ผู้ปกครอง</label>
+                                    <select class="rating-select satisfaction-parent" onchange="updateSummary()">
+                                        <option value="">เลือก</option>
+                                        <option value="5">5</option>
+                                        <option value="4">4</option>
+                                        <option value="3">3</option>
+                                        <option value="2">2</option>
+                                        <option value="1">1</option>
+                                    </select>
+                                </div>
+                                <div class="satisfaction-item">
+                                    <label>ชุมชน</label>
+                                    <select class="rating-select satisfaction-community" onchange="updateSummary()">
+                                        <option value="">เลือก</option>
+                                        <option value="5">5</option>
+                                        <option value="4">4</option>
+                                        <option value="3">3</option>
+                                        <option value="2">2</option>
+                                        <option value="1">1</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-container">
+                <button class="add-student-btn" onclick="addStudentSection()">+ เพิ่มนักเรียน</button>
+                <button class="save-btn" onclick="saveAllData()">บันทึกข้อมูล</button>
+            </div>
+
+            <div class="summary-section">
+                <h2>📊 สรุปผลรวม</h2>
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="card-title">จำนวนนักเรียน</div>
+                        <h3 id="totalStudents">0</h3>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-title">คะแนนทักษะเฉลี่ย</div>
+                        <h3 id="avgSkillScore">0</h3>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-title">สมรรถภาพเฉลี่ย</div>
+                        <h3 id="avgPhysicalScore">0</h3>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-title">พฤติกรรมเฉลี่ย</div>
+                        <h3 id="avgBehaviorScore">0</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️</button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            const dateInputs = document.querySelectorAll('.assessment-date');
+            dateInputs.forEach(input => input.value = today);
+        });
+
+        function calculateSkillTotal(element) {
+            const studentSection = element.closest('.student-section');
+            const inputs = studentSection.querySelectorAll('.skill-item input[type="number"]');
+            let total = 0;
+            inputs.forEach(input => {
+                if (!input.readOnly) {
+                    total += parseFloat(input.value) || 0;
+                }
+            });
+            studentSection.querySelector('.skill-total').value = total;
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const studentSections = document.querySelectorAll('.student-section');
+            let totalStudents = 0;
+            let totalSkillScore = 0;
+            let totalPhysicalScore = 0;
+            let totalBehaviorScore = 0;
+
+            studentSections.forEach(section => {
+                const nameInput = section.querySelector('.student-name');
+                if (nameInput.value.trim() !== '') {
+                    totalStudents++;
+
+                    const skillTotal = parseFloat(section.querySelector('.skill-total').value) || 0;
+                    totalSkillScore += skillTotal;
+
+                    const physicalSelects = section.querySelectorAll('.physical-tests .rating-select');
+                    let currentPhysicalScore = 0;
+                    let physicalCount = 0;
+                    physicalSelects.forEach(select => {
+                        const value = parseFloat(select.value)
+                        if (!isNaN(value)) {
+                            currentPhysicalScore += value;
+                            physicalCount++;
+                        }
+                    });
+                    if (physicalCount > 0) {
+                        totalPhysicalScore += currentPhysicalScore / physicalCount;
+                    }
+
+                    const behaviorSelects = section.querySelectorAll('.behavior-grid .rating-select');
+                    let currentBehaviorScore = 0;
+                    let behaviorCount = 0;
+                    behaviorSelects.forEach(select => {
+                        const value = parseFloat(select.value);
+                        if (!isNaN(value)) {
+                            currentBehaviorScore += value;
+                            behaviorCount++;
+                        }
+                    });
+                    if (behaviorCount > 0) {
+                        totalBehaviorScore += currentBehaviorScore / behaviorCount;
+                    }
+                }
+            });
+
+            const avgSkill = totalStudents > 0 ? (totalSkillScore / totalStudents).toFixed(2) : 0;
+            const avgPhysical = totalStudents > 0 ? (totalPhysicalScore / totalStudents).toFixed(2) : 0;
+            const avgBehavior = totalStudents > 0 ? (totalBehaviorScore / totalStudents).toFixed(2) : 0;
+
+            document.getElementById('totalStudents').textContent = totalStudents;
+            document.getElementById('avgSkillScore').textContent = avgSkill;
+            document.getElementById('avgPhysicalScore').textContent = avgPhysical;
+            document.getElementById('avgBehaviorScore').textContent = avgBehavior;
+        }
+
+        function addStudentSection() {
+            const studentsContainer = document.getElementById('studentsContainer');
+            const studentSection = studentsContainer.querySelector('.student-section');
+            const newSection = studentSection.cloneNode(true);
+
+            newSection.querySelectorAll('input, select').forEach(input => {
+                if (input.type === 'date') {
+                    input.value = new Date().toISOString().split('T')[0];
+                } else if (input.type === 'number') {
+                    input.value = '';
+                } else if (input.tagName === 'SELECT') {
+                    input.selectedIndex = 0;
+                } else {
+                    input.value = '';
+                }
+            });
+
+            const newStudentNumber = studentsContainer.childElementCount + 1;
+            newSection.querySelector('.student-number').textContent = newStudentNumber;
+
+            studentsContainer.appendChild(newSection);
+            updateSummary();
+        }
+
+        function saveAllData() {
+            const students = [];
+            const studentSections = document.querySelectorAll('.student-section');
+            let hasValidStudent = false;
+            
+            studentSections.forEach(section => {
+                const nameInput = section.querySelector('.student-name');
+                const studentIdInput = section.querySelector('.student-id');
+                const classInput = section.querySelector('.student-class');
+                const assessmentDateInput = section.querySelector('.assessment-date');
+                
+                if (nameInput.value.trim() && studentIdInput.value.trim() && classInput.value.trim()) {
+                    hasValidStudent = true;
+
+                    const skills = {};
+                    const skillInputs = section.querySelectorAll('.skill-item input[type="number"]');
+                    skills.receive = parseFloat(skillInputs[0].value) || 0;
+                    skills.set = parseFloat(skillInputs[1].value) || 0;
+                    skills.spike = parseFloat(skillInputs[2].value) || 0;
+                    skills.serve = parseFloat(skillInputs[3].value) || 0;
+                    skills.total = parseFloat(section.querySelector('.skill-total').value) || 0;
+
+                    const physical = {};
+                    physical.strength = section.querySelector('.physical-strength').value || '';
+                    physical.endurance = section.querySelector('.physical-endurance').value || '';
+                    physical.flexibility = section.querySelector('.physical-flexibility').value || '';
+                    physical.speed = section.querySelector('.physical-speed').value || '';
+
+                    const behavior = {};
+                    behavior.discipline = section.querySelector('.behavior-discipline').value || '';
+                    behavior.responsibility = section.querySelector('.behavior-responsibility').value || '';
+                    behavior.teamwork = section.querySelector('.behavior-teamwork').value || '';
+                    behavior.determination = section.querySelector('.behavior-determination').value || '';
+                    behavior.leadership = section.querySelector('.behavior-leadership').value || '';
+                    behavior.sportsmanship = section.querySelector('.behavior-sportsmanship').value || '';
+
+                    const satisfaction = {};
+                    satisfaction.student = section.querySelector('.satisfaction-student').value || '';
+                    satisfaction.parent = section.querySelector('.satisfaction-parent').value || '';
+                    satisfaction.community = section.querySelector('.satisfaction-community').value || '';
+
+                    students.push({
+                        name: nameInput.value,
+                        studentId: studentIdInput.value,
+                        class: classInput.value,
+                        assessmentDate: assessmentDateInput.value,
+                        skills,
+                        physical,
+                        behavior,
+                        satisfaction
+                    });
+                }
+            });
+
+            if (!hasValidStudent) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'ข้อผิดพลาด',
+                    text: 'กรุณากรอกข้อมูลนักเรียนอย่างน้อย 1 คนให้ครบถ้วน',
+                });
+                return;
+            }
+
+            const totalStudents = parseFloat(document.getElementById('totalStudents').textContent);
+            const avgSkillScore = parseFloat(document.getElementById('avgSkillScore').textContent);
+            const avgPhysicalScore = parseFloat(document.getElementById('avgPhysicalScore').textContent);
+            const avgBehaviorScore = parseFloat(document.getElementById('avgBehaviorScore').textContent);
+
+            const summary = {
+                totalStudents,
+                avgSkillScore,
+                avgPhysicalScore,
+                avgBehaviorScore
+            };
+
+            const data = { students, summary };
+
+            const saveBtn = document.querySelector('.save-btn');
+            saveBtn.disabled = true;
+            saveBtn.classList.add('loading');
+            saveBtn.textContent = 'กำลังบันทึก...';
+
+            google.script.run
+                .withSuccessHandler(onSaveSuccess)
+                .withFailureHandler(onSaveFailure)
+                .saveAllDataToSheets(data);
+        }
+
+        function onSaveSuccess(result) {
+            const saveBtn = document.querySelector('.save-btn');
+            saveBtn.disabled = false;
+            saveBtn.classList.remove('loading');
+            saveBtn.textContent = 'บันทึกข้อมูล';
+
+            if (result && result.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'สำเร็จ!',
+                    text: `บันทึกข้อมูลสำเร็จ! เพิ่มไป ${result.rowsAdded} แถว`,
+                    showConfirmButton: false,
+                    timer: 2500
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'เกิดข้อผิดพลาด!',
+                    text: result ? result.message : 'ไม่สามารถบันทึกข้อมูลได้',
+                });
+            }
+        }
+
+        function onSaveFailure(error) {
+            const saveBtn = document.querySelector('.save-btn');
+            saveBtn.disabled = false;
+            saveBtn.classList.remove('loading');
+            saveBtn.textContent = 'บันทึกข้อมูล';
+            Swal.fire({
+                icon: 'error',
+                title: 'เกิดข้อผิดพลาด!',
+                text: 'ไม่สามารถติดต่อเซิร์ฟเวอร์ได้: ' + error.message,
+            });
+            console.error(error);
+        }
+    </script>
+</body>
+</html>
